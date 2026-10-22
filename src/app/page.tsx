@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDownRight,
@@ -223,12 +224,21 @@ export default function Home() {
     <main id="top" className="min-h-screen overflow-hidden bg-[#f4f2ec] text-[#0f0f12]">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a0c]/90 text-white backdrop-blur-xl">
         <div className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
-          <a href="#top" className="flex items-center gap-3" onClick={closeMenu} aria-label="Ironlink Communications home">
-            <BrandMark />
-            <span className="text-sm font-semibold tracking-[0.09em] sm:text-[15px]">
-              IRONLINK <span className="font-light text-[#ed8a2e]">COMMUNICATIONS</span>
-            </span>
-          </a>
+          <a
+  href="#top"
+  className="flex shrink-0 items-center"
+  onClick={closeMenu}
+  aria-label="Ironlink Communications home"
+>
+  <Image
+    src="/ironlink-logo.jpg"
+    alt="Ironlink Communications Limited"
+    width={1600}
+    height={450}
+    priority
+    className="h-auto w-[220px] object-contain sm:w-[280px]"
+  />
+</a>
 
           <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-0 border-b border-white/10 bg-[#0a0a0c] px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0`}>
             {[
@@ -438,13 +448,44 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-white/10 bg-[#0a0a0c] py-9 text-white">
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
-          <a href="#top" className="flex items-center gap-3"><BrandMark /><span className="text-sm font-semibold tracking-[0.08em]">IRONLINK <span className="font-light text-[#ed8a2e]">COMMUNICATIONS</span></span></a>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/50"><a className="hover:text-white" href="#capabilities">Capabilities</a><a className="hover:text-white" href="#trust">Trust</a><a className="hover:text-white" href="mailto:info@ironlinkcommunication.com">Contact</a></div>
-          <p className="text-xs text-white/35">© {new Date().getFullYear()} Ironlink Communications Limited</p>
-        </div>
-      </footer>
+      
+<footer className="border-t border-white/10 bg-[#0a0a0c] py-9 text-white">
+  <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 px-5 sm:flex-row sm:items-center sm:px-8">
+    <a
+      href="#top"
+      className="flex shrink-0 items-center"
+      aria-label="Ironlink Communications home"
+    >
+      <Image
+        src="/ironlink-logo.jpg"
+        alt="Ironlink Communications Limited"
+        width={1600}
+        height={450}
+        className="h-auto w-[220px] object-contain"
+      />
+    </a>
+
+    <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/50">
+      <a className="hover:text-white" href="#capabilities">
+        Capabilities
+      </a>
+      <a className="hover:text-white" href="#trust">
+        Trust
+      </a>
+      <a
+        className="hover:text-white"
+        href="mailto:info@ironlinkcommunication.com"
+      >
+        Contact
+      </a>
+    </div>
+
+    <p className="text-xs text-white/35">
+      © 2026 Ironlink Communications Limited
+    </p>
+  </div>
+</footer>
+
 
       {meetingOpen && <MeetingModal onClose={() => setMeetingOpen(false)} />}
     </main>
