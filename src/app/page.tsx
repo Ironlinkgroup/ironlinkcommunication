@@ -124,6 +124,15 @@ const phases = [
 ];
 
 const projects = [
+   {
+    name: "KayaDispatch",
+    category: "Fintech",
+    sector: "Freight",
+    description:
+      "A digital freight marketplace — connecting truckers, cargo owners and operations teams through smart matching, live tracking and one integrated logistics ecosystem.",
+    stack: ["Django REST", "Next.js", "Cloudflare Workers"],
+  },
+
   {
     name: "Ajo House",
     category: "Fintech",
