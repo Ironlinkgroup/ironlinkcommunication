@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowDownRight,
@@ -229,7 +230,9 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
-<header className="sticky top-0 z-50 border-b border-white/10 bg-[#242021]/95 text-white backdrop-blur-xl">
+  return (
+    <main id="top">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#242021]/95 text-white backdrop-blur-xl">
   <div className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
 
     {/* Logo */}
