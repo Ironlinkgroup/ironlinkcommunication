@@ -229,54 +229,80 @@ export default function Home() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  return (
-    <main id="top" className="min-h-screen overflow-hidden bg-[#f4f2ec] text-[#0f0f12]">
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0a0a0c]/90 text-white backdrop-blur-xl">
-        <div className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
-          <a
-  href="#top"
-  className="flex shrink-0 items-center"
-  onClick={closeMenu}
-  aria-label="Ironlink Communications home"
->
-  <Image
-    src="/ironlink-logo.jpg"
-    alt="Ironlink Communications Limited"
-    width={1600}
-    height={450}
-    priority
-    className="h-auto w-[220px] object-contain sm:w-[280px]"
-  />
-</a>
+<header className="sticky top-0 z-50 border-b border-white/10 bg-[#242021]/95 text-white backdrop-blur-xl">
+  <div className="mx-auto flex min-h-[78px] max-w-7xl items-center justify-between gap-5 px-5 sm:px-8 lg:px-10">
 
-          <nav className={`${menuOpen ? "flex" : "hidden"} absolute left-0 right-0 top-full flex-col gap-0 border-b border-white/10 bg-[#0a0a0c] px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0`}>
-            {[
-              ["Capabilities", "#capabilities"],
-              ["Delivery", "#delivery"],
-              ["Industries", "#industries"],
-              ["Work", "#work"],
-              ["Trust", "#trust"],
-              ["Contact", "#contact"],
-            ].map(([label, href]) => (
-              <a key={label} href={href} onClick={closeMenu} className="border-b border-white/5 py-3 text-sm text-white/70 transition hover:text-white md:border-0 md:py-0">
-                {label}
-              </a>
-            ))}
-            <button onClick={() => { closeMenu(); setMeetingOpen(true); }} className="mt-4 rounded-full bg-[#d9701a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#ed8a2e] md:hidden">
-              Schedule a Meeting
-            </button>
-          </nav>
+    {/* Logo */}
+    <Link
+      href="/"
+      className="flex shrink-0 items-center"
+      onClick={closeMenu}
+      aria-label="Ironlink Communications home"
+    >
+      <Image
+        src="/ironlink-logo.jpg"
+        alt="Ironlink Communications Limited"
+        width={1600}
+        height={450}
+        priority
+        className="h-auto w-[180px] object-contain sm:w-[220px]"
+      />
+    </Link>
 
-          <div className="flex items-center gap-3">
-            <button onClick={() => setMeetingOpen(true)} className="hidden rounded-full bg-[#d9701a] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#ed8a2e] sm:inline-flex">
-              Schedule a Meeting
-            </button>
-            <button className="inline-flex rounded-lg border border-white/15 p-2 md:hidden" onClick={() => setMenuOpen((value) => !value)} aria-label={menuOpen ? "Close menu" : "Open menu"}>
-              {menuOpen ? <X size={20} /> : <Menu size={20} />}
-            </button>
-          </div>
-        </div>
-      </header>
+    {/* Navigation */}
+    <nav
+      className={`${
+        menuOpen ? "flex" : "hidden"
+      } absolute left-0 right-0 top-full flex-col gap-0 border-b border-white/10 bg-[#242021] px-5 pb-5 md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0`}
+    >
+      {[
+        ["Home", "/"],
+        ["NexusLink", "/nexuslink-cap"],
+        ["Contact Us", "/contact"],
+        ["About Us", "/about"],
+      ].map(([label, href]) => (
+        <Link
+          key={href}
+          href={href}
+          onClick={closeMenu}
+          className="border-b border-white/5 py-3 text-sm font-medium text-white/75 transition hover:text-[#F5821F] md:border-0 md:py-0"
+        >
+          {label}
+        </Link>
+      ))}
+
+      <button
+        onClick={() => {
+          closeMenu();
+          setMeetingOpen(true);
+        }}
+        className="mt-4 rounded-full bg-[#F5821F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#242021] md:hidden"
+      >
+        Schedule a Meeting
+      </button>
+    </nav>
+
+    {/* Actions */}
+    <div className="flex items-center gap-3">
+      <button
+        onClick={() => setMeetingOpen(true)}
+        className="hidden rounded-full bg-[#F5821F] px-5 py-3 text-sm font-semibold text-white transition hover:bg-white hover:text-[#242021] sm:inline-flex"
+      >
+        Schedule a Meeting
+      </button>
+
+      <button
+        className="inline-flex rounded-lg border border-white/15 p-2 transition hover:border-[#F5821F] hover:text-[#F5821F] md:hidden"
+        onClick={() => setMenuOpen((value) => !value)}
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+      >
+        {menuOpen ? <X size={20} /> : <Menu size={20} />}
+      </button>
+    </div>
+
+  </div>
+</header>
 
       <section className="relative overflow-hidden bg-[#0a0a0c] py-20 text-white sm:py-28 lg:py-32">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(217,112,26,0.2),transparent_42%),radial-gradient(ellipse_at_0%_80%,rgba(27,108,122,0.16),transparent_38%)]" />

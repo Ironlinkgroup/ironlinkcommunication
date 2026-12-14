@@ -29,6 +29,8 @@ import {
   Zap,
 } from "lucide-react";
 
+import SiteHeader from "@/components/site-header";
+
 const stakeholders = [
   {
     icon: Ship,
@@ -236,28 +238,7 @@ export default function NexusLinkCapPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-[#f7f5f1] text-[#242021]">
       {/* Navigation */}
-      <header className="sticky top-0 z-50 border-b border-black/[0.07] bg-[#fbfaf8]/95 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-10">
-          <Logo />
-          <nav className="hidden items-center gap-8 text-[13px] font-medium text-[#625c58] lg:flex">
-            <a className="transition hover:text-[#d96b19]" href="#nexuslink">
-              NexusLink
-            </a>
-            <a className="transition hover:text-[#d96b19]" href="#cap">
-              CAP
-            </a>
-            <a className="transition hover:text-[#d96b19]" href="#programmes">
-              Programmes
-            </a>
-          </nav>
-          <a
-            href="mailto:info@ironlinkcommunication.com"
-            className="inline-flex items-center gap-2 rounded-full bg-[#242021] px-5 py-3 text-xs font-semibold text-white transition hover:bg-[#d96b19]"
-          >
-            Talk to Ironlink <ArrowUpRight size={15} />
-          </a>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero */}
       <section className="relative isolate">
